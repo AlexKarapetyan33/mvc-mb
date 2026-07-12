@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="header">
+        <h2>Smart Store</h2>
+
+        <% categories.forEach((category) => { %>
+            <a href="/categories/<%= category.slug %>">
+                <%= category.title %>
+            </a>
+        <% }) %>
+        <a href="/cart">Զամբյուղ</a>
+    </header>
+
+    <main class="productsMain">
+        <% products.forEach((product) => { %>
+            <a href="/product/<%= product.id %>" class="productCard">
+                <div>
+                    <p><%= product.title %></p>
+                </div>
+            </a>
+        <% }) %>
+    </main>
+</body>
+</html>
