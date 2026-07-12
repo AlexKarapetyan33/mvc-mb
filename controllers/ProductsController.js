@@ -43,6 +43,7 @@ class ProductsController {
             next(error)
         }
     }
+    
 }
 
 module.exports.ProductsController = ProductsController

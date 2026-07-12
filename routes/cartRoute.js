@@ -9,4 +9,7 @@ cartRoute.post("/cart", cartController.addToCart)
 
 cartRoute.delete("/cart/:id", cartController.removeFromCart)
 
+cartRoute.post("/cart/increment/:id", cartController.incrementItem)
+cartRoute.post("/cart/decrement/:id", cartController.decrementItem)
+
 module.exports.cartRoute = cartRoute;

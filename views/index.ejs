@@ -8,7 +8,7 @@
 </head>
 <body>
     <header class="header">
-        <h2>Smart Store</h2>
+        <a href="/">Smart Store</a>
 
         <% categories.forEach((category) => { %>
             <a href="/categories/<%= category.slug %>">
@@ -16,12 +16,16 @@
             </a>
         <% }) %>
         <a href="/cart">Զամբյուղ</a>
+
+        <a href="/auth/register">Register</a>
+        <a href="/auth/login">Login</a>
     </header>
 
     <main class="productsMain">
         <% products.forEach((product) => { %>
             <a href="/product/<%= product.id %>" class="productCard">
                 <div>
+                    <img src="<%= product.image %>" alt="" class="productimage">
                     <p><%= product.title %></p>
                 </div>
             </a>
