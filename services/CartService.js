@@ -1,57 +1,75 @@
-const path = require("path");
-const fs = require("fs").promises;
+const { connectToDb, getDb } = require("../db")
+
+let db;
+
+connectToDb(() => {
+    db = getDb()
+})
 
 class CartService {
-    constructor() {
-        this.filePath = path.join(__dirname, "..", "db", "cart.json");
-    }
 
-    async _readCart() {
+    async readCart() {
         try {
-            const data = await fs.readFile(this.filePath, "utf-8");
-            return JSON.parse(data);
+            const cartdb = await db.collection("cart").find().toArray()
+            return cartdb
         } catch (error) {
-            if (error.code === 'ENOENT') {
-                return []; 
-            }
             throw error;
         }
     }
 
-    async _saveCart(cart) {
-        await fs.writeFile(this.filePath, JSON.stringify(cart, null, 2), "utf-8");
+
+    async saveCart(product) {
+        try {
+            await db.collection("cart").updateOne(
+                { id: product.id },
+                { $set: product },
+                { upsert: true }
+            );
+        } catch (error) {
+            throw error;
+        }
     }
+
 
     async getCart() {
-        return await this._readCart();
+        return await this.readCart();
     }
 
-   async addToCart(product) {
-    const cart = await this._readCart();
+    async addToCart(product) {
+    try {
 
-    const existingProduct = cart.find(item => item.id === product.id);
+        const {id, price, ...aboutProduct} = product
+        await db.collection("cart").updateOne(
+            { id: id}, 
 
-    if (existingProduct) {
-        existingProduct.count++;
-        existingProduct.price += product.price
-    } else {
-        cart.push({
-            ...product,
-            unitPrice: product.price, 
-            count: 1
-        });
+            { 
+
+                $inc: { 
+                    count: 1, 
+                    price: price
+                },
+
+                $setOnInsert: { 
+                    ...aboutProduct,
+                    unitPrice: price
+                }
+            },
+            { upsert: true } 
+        );
+
+        return await this.readCart();
+    } catch (error) {
+        throw error;
     }
-
-    await this._saveCart(cart);
-    return cart;
 }
 
-    async removeFromCart(id) {
-        let cart = await this._readCart();
-        cart = cart.filter(item => item.id !== id);
 
-        await this._saveCart(cart);
-        return cart;
+    async removeFromCart(id) {
+        await db.collection("cart").deleteOne({id: id})
+
+        const updatedCart = await this.readCart()
+
+        return updatedCart
     }
 
 }

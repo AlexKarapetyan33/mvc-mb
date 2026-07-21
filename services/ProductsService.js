@@ -1,12 +1,16 @@
-const path = require("path")
-const fs = require("fs").promises
+const { connectToDb, getDb } = require("../db")
+
+let db;
+
+connectToDb(() => {
+    db = getDb()
+})
 
 class ProductService {
 
     async _readProductsFile() {
-        const filepath = path.join(__dirname, "..", "db", "products.json")
-        const data = await fs.readFile(filepath, "utf-8")
-        return JSON.parse(data)
+        const products = await db.collection("products").find().toArray()
+        return products
     }
 
     async getProducts(){

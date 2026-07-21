@@ -7,6 +7,6 @@ authRoute.get("/auth/register", authcontroller.getRegister)
 authRoute.post("/auth/register/:id", authcontroller.userRegister)
 
 authRoute.get("/auth/login", authcontroller.getLogin)
-authRoute.post("/auth/rlogin", authcontroller.userLogin)
+authRoute.post("/auth/login", authcontroller.userLogin)
 
 module.exports.authRoute = authRoute

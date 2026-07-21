@@ -75,12 +75,11 @@ class CartController {
             if (!item) {
                 return res.redirect("/cart");
             }
-
             if (item.count > 1) {
 
                 item.count--;
                 item.price -= product.price
-                await cartService._saveCart(cart)
+                await cartService.saveCart(item)
             } else {
 
                 await cartService.removeFromCart(id)

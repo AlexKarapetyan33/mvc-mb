@@ -16,15 +16,15 @@
     <p><%= item.price %> ֏</p>
     <p>Քանակ: <%= item.count %></p>
     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
-    <!-- Кнопка МИНУС -->
+
     <form action="/cart/decrement/<%= item.id %>" method="POST" style="margin: 0;">
         <button type="submit">-</button>
     </form>
 
-    <!-- Количество -->
+
     <span>Քանակ: <%= item.count %></span>
 
-    <!-- Кнопка ПЛЮС -->
+
     <form action="/cart/increment/<%= item.id %>" method="POST" style="margin: 0;">
         <button type="submit">+</button>
     </form>

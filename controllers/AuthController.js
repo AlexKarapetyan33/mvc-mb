@@ -29,10 +29,10 @@ class AuthController  {
 
         const currentUser = users.find((user) => (user.email == email && user.password === password))
         if(!currentUser){
-            res.status(400),send("Wrong email or password")
+            res.status(400).send("Wrong email or password")
         }
 
-        req.redirect("/")
+        res.redirect("/")
         } catch (error) {
             next(error)
         }

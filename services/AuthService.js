@@ -1,29 +1,31 @@
-const path = require("path");
-const fs = require("fs").promises;
+const { connectToDb, getDb } = require("../db")
+
+let db;
+
+connectToDb(() => {
+    db = getDb()
+})
 
 class AuthService {
 
     async getUsers() {
-        const filePath = path.join(__dirname, "..", "db", "users.json")
-        const data = await fs.readFile(filePath, "utf-8")
-        const users = JSON.parse(data)
+        const users = await db.collection("users").find().toArray()
         return users
     }
 
     async userRegister(newUser) {
         const users = await this.getUsers()
-        const filePath = path.join(__dirname, "..", "db", "users.json")
 
-        users.push({
+        const user = {
             id: Date.now(),
             name: newUser.name,
             email: newUser.email,
             password: newUser.password,
             session: false
-        })
+        }
 
-        await fs.writeFile(filePath, JSON.stringify(users, null, 2), "utf-8")
-        return users
+        await db.collection("users").insertOne(user)
+        return await this.getUsers()
     }
 }
 

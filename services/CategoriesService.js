@@ -1,13 +1,16 @@
-const path = require("path")
-const fs = require("fs").promises
+const { connectToDb, getDb } = require("../db")
+
+let db;
+
+connectToDb(() => {
+    db = getDb()
+})
 
 class CategoriesService {
 
     async getCategories() {
         try {
-            const filePath = path.join(__dirname, "..", "db", "categories.json")
-            const data = await fs.readFile(filePath, "utf-8")
-            const categories = JSON.parse(data)
+            const categories = await db.collection("categories").find().toArray()
             return categories
         } catch (error) {
            throw error
